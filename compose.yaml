@@ -1,0 +1,13 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      GITHUB_ENTERPRISE: ${GITHUB_ENTERPRISE:-demo-enterprise}
+      GITHUB_ORGS: ${GITHUB_ORGS:-demo-org}
+      GH_TOKEN: ${GH_TOKEN:-}
+    volumes:
+      - security-data:/app/data
+volumes:
+  security-data:
